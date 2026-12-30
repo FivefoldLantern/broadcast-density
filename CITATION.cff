@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for the mathematical result. Identify the commit when citing a particular proof or program."
+title: "Broadcast domination on the truncated square tiling: Lean 4 proof and verification programs"
+type: software
+authors:
+  - name: Anonymous
+date-released: "2026-12-30"
+repository-code: "https://github.com/QuietLemmaResearch/broadcast-density"
+url: "https://quietlemmaresearch.github.io/papers/broadcast-density/"
+abstract: "A formal proof of the sharp density 5/36 for (4,4) broadcast domination on the truncated square tiling. The upper bounds for demands two and three are 1/10 and 1/8."
+keywords:
+  - broadcast domination
+  - truncated square tiling
+  - infinite graphs
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: unpublished
+  title: "The (4,4) broadcast density of the truncated square tiling"
+  authors:
+    - name: Anonymous
+  year: 2026
+  url: "https://quietlemmaresearch.github.io/papers/broadcast-density/"
+  notes: "Preprint with a Lean 4 proof. AI-generated manuscript, awaiting human review."
