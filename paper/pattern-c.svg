@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 374" width="980" height="374" role="img" aria-labelledby="title desc">
+<title id="title">Ten towers on a period of the truncated square tiling</title>
+<desc id="desc">Each of the 18 squares has four vertices. The ten solid teal vertices are towers. Numbers show reception when the pattern repeats in both directions. Fifty vertices receive four units and twenty-two receive five.</desc>
+<rect width="980" height="374" rx="14" fill="#f5f9fa"/>
+<path d="M78 37 L112 71 L78 105 L44 71 Z M112 71 h48 M78 105 v48 M194 37 L228 71 L194 105 L160 71 Z M228 71 h48 M194 105 v48 M310 37 L344 71 L310 105 L276 71 Z M344 71 h48 M310 105 v48 M426 37 L460 71 L426 105 L392 71 Z M460 71 h48 M426 105 v48 M542 37 L576 71 L542 105 L508 71 Z M576 71 h48 M542 105 v48 M658 37 L692 71 L658 105 L624 71 Z M658 105 v48 M78 153 L112 187 L78 221 L44 187 Z M112 187 h48 M78 221 v48 M194 153 L228 187 L194 221 L160 187 Z M228 187 h48 M194 221 v48 M310 153 L344 187 L310 221 L276 187 Z M344 187 h48 M310 221 v48 M426 153 L460 187 L426 221 L392 187 Z M460 187 h48 M426 221 v48 M542 153 L576 187 L542 221 L508 187 Z M576 187 h48 M542 221 v48 M658 153 L692 187 L658 221 L624 187 Z M658 221 v48 M78 269 L112 303 L78 337 L44 303 Z M112 303 h48 M194 269 L228 303 L194 337 L160 303 Z M228 303 h48 M310 269 L344 303 L310 337 L276 303 Z M344 303 h48 M426 269 L460 303 L426 337 L392 303 Z M460 303 h48 M542 269 L576 303 L542 337 L508 303 Z M576 303 h48 M658 269 L692 303 L658 337 L624 303 Z" fill="none" stroke="#90a8b4" stroke-width="2.5"/>
+<g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold">
+  <circle cx="78" cy="37" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="78" y="42.5" fill="#ffffff">4</text>
+  <circle cx="112" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="112" y="76.5" fill="#203c50">4</text>
+  <circle cx="78" cy="105" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="78" y="110.5" fill="#203c50">4</text>
+  <circle cx="44" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="44" y="76.5" fill="#203c50">4</text>
+  <circle cx="194" cy="37" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="194" y="42.5" fill="#203c50">4</text>
+  <circle cx="228" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="228" y="76.5" fill="#203c50">4</text>
+  <circle cx="194" cy="105" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="194" y="110.5" fill="#203c50">4</text>
+  <circle cx="160" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="160" y="76.5" fill="#203c50">5</text>
+  <circle cx="310" cy="37" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="310" y="42.5" fill="#203c50">4</text>
+  <circle cx="344" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="344" y="76.5" fill="#203c50">5</text>
+  <circle cx="310" cy="105" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="310" y="110.5" fill="#203c50">4</text>
+  <circle cx="276" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="276" y="76.5" fill="#203c50">4</text>
+  <circle cx="426" cy="37" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="426" y="42.5" fill="#203c50">4</text>
+  <circle cx="460" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="460" y="76.5" fill="#203c50">4</text>
+  <circle cx="426" cy="105" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="426" y="110.5" fill="#ffffff">4</text>
+  <circle cx="392" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="392" y="76.5" fill="#203c50">4</text>
+  <circle cx="542" cy="37" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="542" y="42.5" fill="#203c50">4</text>
+  <circle cx="576" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="576" y="76.5" fill="#203c50">4</text>
+  <circle cx="542" cy="105" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="542" y="110.5" fill="#203c50">4</text>
+  <circle cx="508" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="508" y="76.5" fill="#203c50">5</text>
+  <circle cx="658" cy="37" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="658" y="42.5" fill="#203c50">4</text>
+  <circle cx="692" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="692" y="76.5" fill="#203c50">5</text>
+  <circle cx="658" cy="105" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="658" y="110.5" fill="#203c50">4</text>
+  <circle cx="624" cy="71" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="624" y="76.5" fill="#203c50">4</text>
+  <circle cx="78" cy="153" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="78" y="158.5" fill="#203c50">5</text>
+  <circle cx="112" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="112" y="192.5" fill="#203c50">4</text>
+  <circle cx="78" cy="221" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="78" y="226.5" fill="#203c50">4</text>
+  <circle cx="44" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="44" y="192.5" fill="#203c50">4</text>
+  <circle cx="194" cy="153" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="194" y="158.5" fill="#203c50">4</text>
+  <circle cx="228" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="228" y="192.5" fill="#203c50">4</text>
+  <circle cx="194" cy="221" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="194" y="226.5" fill="#203c50">5</text>
+  <circle cx="160" cy="187" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="160" y="192.5" fill="#ffffff">4</text>
+  <circle cx="310" cy="153" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="310" y="158.5" fill="#ffffff">4</text>
+  <circle cx="344" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="344" y="192.5" fill="#203c50">5</text>
+  <circle cx="310" cy="221" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="310" y="226.5" fill="#203c50">4</text>
+  <circle cx="276" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="276" y="192.5" fill="#203c50">5</text>
+  <circle cx="426" cy="153" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="426" y="158.5" fill="#203c50">5</text>
+  <circle cx="460" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="460" y="192.5" fill="#203c50">4</text>
+  <circle cx="426" cy="221" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="426" y="226.5" fill="#203c50">5</text>
+  <circle cx="392" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="392" y="192.5" fill="#203c50">4</text>
+  <circle cx="542" cy="153" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="542" y="158.5" fill="#ffffff">4</text>
+  <circle cx="576" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="576" y="192.5" fill="#203c50">5</text>
+  <circle cx="542" cy="221" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="542" y="226.5" fill="#203c50">4</text>
+  <circle cx="508" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="508" y="192.5" fill="#203c50">5</text>
+  <circle cx="658" cy="153" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="658" y="158.5" fill="#203c50">4</text>
+  <circle cx="692" cy="187" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="692" y="192.5" fill="#ffffff">4</text>
+  <circle cx="658" cy="221" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="658" y="226.5" fill="#203c50">5</text>
+  <circle cx="624" cy="187" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="624" y="192.5" fill="#203c50">4</text>
+  <circle cx="78" cy="269" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="78" y="274.5" fill="#203c50">5</text>
+  <circle cx="112" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="112" y="308.5" fill="#203c50">4</text>
+  <circle cx="78" cy="337" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="78" y="342.5" fill="#203c50">5</text>
+  <circle cx="44" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="44" y="308.5" fill="#203c50">4</text>
+  <circle cx="194" cy="269" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="194" y="274.5" fill="#203c50">4</text>
+  <circle cx="228" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="228" y="308.5" fill="#203c50">5</text>
+  <circle cx="194" cy="337" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="194" y="342.5" fill="#ffffff">4</text>
+  <circle cx="160" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="160" y="308.5" fill="#203c50">5</text>
+  <circle cx="310" cy="269" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="310" y="274.5" fill="#203c50">5</text>
+  <circle cx="344" cy="303" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="344" y="308.5" fill="#ffffff">4</text>
+  <circle cx="310" cy="337" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="310" y="342.5" fill="#203c50">4</text>
+  <circle cx="276" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="276" y="308.5" fill="#203c50">4</text>
+  <circle cx="426" cy="269" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="426" y="274.5" fill="#203c50">4</text>
+  <circle cx="460" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="460" y="308.5" fill="#203c50">4</text>
+  <circle cx="426" cy="337" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="426" y="342.5" fill="#203c50">5</text>
+  <circle cx="392" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="392" y="308.5" fill="#203c50">4</text>
+  <circle cx="542" cy="269" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="542" y="274.5" fill="#203c50">5</text>
+  <circle cx="576" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="576" y="308.5" fill="#203c50">4</text>
+  <circle cx="542" cy="337" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="542" y="342.5" fill="#203c50">4</text>
+  <circle cx="508" cy="303" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="508" y="308.5" fill="#ffffff">4</text>
+  <circle cx="658" cy="269" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="658" y="274.5" fill="#203c50">4</text>
+  <circle cx="692" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="692" y="308.5" fill="#203c50">5</text>
+  <circle cx="658" cy="337" r="14" fill="#006d67" stroke="#006d67" stroke-width="1.6"/>
+  <text x="658" y="342.5" fill="#ffffff">4</text>
+  <circle cx="624" cy="303" r="14" fill="#ffffff" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="624" y="308.5" fill="#203c50">5</text>
+</g>
+<path d="M742 28 V346" stroke="#c6d6dc" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#19384c">
+  <text x="773" y="57" font-size="20" font-weight="bold">One period</text>
+  <text x="773" y="92" font-size="18">72 vertices</text>
+  <text x="773" y="120" font-size="18">10 towers</text>
+  <text x="773" y="165" font-size="28" fill="#006d67" font-weight="bold">5/36</text>
+  <path d="M773 190 H946" stroke="#c6d6dc" stroke-width="1.5"/>
+  <circle cx="786" cy="225" r="12" fill="#006d67"/>
+  <text x="810" y="231" font-size="17">Tower</text>
+  <circle cx="786" cy="265" r="12" fill="white" stroke="#92aab7" stroke-width="1.6"/>
+  <text x="810" y="271" font-size="17">No tower</text>
+  <text x="773" y="315" font-size="16" fill="#395769">Numbers show</text>
+  <text x="773" y="337" font-size="16" fill="#395769">signal received.</text>
+</g>
+</svg>

@@ -1,0 +1,2 @@
+# Keep the audited sources byte-identical on every platform.
+* -text

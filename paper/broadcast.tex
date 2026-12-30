@@ -1,0 +1,710 @@
+% Compile twice with pdfLaTeX. The source is also the input to check_paper.py.
+% Do not record local file paths or build times in the distributed PDF.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The (4,4) broadcast density of the truncated square tiling},
+  pdfsubject={Theorem 1.1 formalized in Lean 4. Human review pending.},
+  pdfauthor={},pdfcreator={},pdfproducer={},
+  pdfkeywords={broadcast domination, truncated square tiling, infinite graphs}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal{D}}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\Pattern}[7]{\(\mathrm{#1}\)& \(#2\)& \(#3\)& \(#4\)&\texttt{#5}& \(#6/#7\)\\}
+\newcommand{\Reception}[5]{\(\mathrm{#1}\)& #2 & #3 & #4 & #5\\}
+\newcommand{\Site}[4]{\(#1\)&\((#2,#3,\mathsf{#4})\)}
+\newcommand{\Weight}[2]{\(\{#1\}\)&\(#2\)}
+\newcommand{\Case}[5]{\texttt{#1}& #2 & #3 & #4 & #5 \\}
+
+\begin{document}
+\title[Broadcasts on the truncated square tiling]{The \((4,4)\) broadcast density of the truncated square tiling}
+\author{Anonymous}
+\date{}
+\subjclass[2020]{Primary 05C69, Secondary 05C63}
+\keywords{Broadcast domination, truncated square tiling, infinite graphs,
+  periodic sets, formal verification}
+\thanks{AI-generated preprint. The main theorem has been checked in Lean 4.
+Human mathematical review and peer review are pending.}
+
+\begin{abstract}
+A tower of strength four supplies four units of signal at its location and
+one unit less for each step of graph distance, down to zero.
+We show that the minimum tower density needed to supply at least four
+units to every vertex of the infinite truncated square tiling is \(5/36\).
+A periodic set with ten towers per 72 vertices attains this density.
+For the lower bound we construct an integer polynomial on 28 local
+occupancy variables. Its nonlinear terms cancel under translation, and a
+finite calculation verifies the required inequality at each square.
+The lower bound holds without a periodicity assumption.
+For demands two and three we obtain upper bounds of \(1/10\) and \(1/8\),
+respectively. We formalize the three bounds and attainment of the
+minimum for demand four in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+For positive integers \(t\) and \(r\), a \((t,r)\) \emph{broadcast} on a
+locally finite graph \(G\) is a set \(T\) of vertices, called towers, such
+that the reception at every vertex \(v\) satisfies
+\begin{equation}\label{eq:reception}
+  R_T(v)=\sum_{u\in T}\max\{t-\dist_G(u,v),0\}\ge r.
+\end{equation}
+The condition includes the towers themselves. On an infinite grid one
+seeks the smallest possible proportion of vertices occupied by towers.
+
+Blessing, Johnson, Mauretour and Insko~\cite{BJMI} studied broadcast
+domination on finite grids. For the infinite square grid, Drews, Harris
+and Randolph developed a search for periodic broadcasts~\cite{DHRcomp}
+and obtained exact densities for several parameters~\cite{DHR}.
+Here we consider the infinite truncated square tiling graph \(H\), in
+which a square and two octagons meet at each vertex. The four vertices
+of a square form a natural unit for measuring local constraints.
+
+Cervantes and Harris~\cite[Conjecture~4.10 and Problem~5]{CH} proposed
+three strength-four broadcasts on \(H\) and asked for a verification
+of the patterns in their Figure~25. Bakhodirkhodzhaev~\cite[Theorem~8]{B}
+verified all three, obtaining densities \(9/80\), \(1/7\) and \(1/6\)
+for \(r=2,3,4\), respectively. We improve each of these three bounds
+and give a matching lower bound when \(r=4\).
+
+Write \(\delta_{t,r}(H)\) for the infimum of the densities of all
+\((t,r)\) broadcasts on \(H\) for which the density exists. We use
+the centered windows of~\cite[Definition~4.2]{CH}, described in
+Section~\ref{sec:periodic}.
+
+\begin{theorem}\label{thm:main}
+On the infinite truncated square tiling graph,
+\[
+ \delta_{4,2}(H)\le\frac{1}{10},\qquad
+ \delta_{4,3}(H)\le\frac{1}{8},\qquad
+ \delta_{4,4}(H)=\frac{5}{36}.
+\]
+Every \((4,4)\) broadcast has lower density at least \(5/36\),
+even when the density does not exist.
+\end{theorem}
+
+\begin{table}[htbp]
+\caption{Bounds for strength four. The first two numerical columns
+specialize Theorems~7 and~8 of~\cite{B}.}\label{tab:bounds}
+\centering
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Demand & Earlier lower bound & Earlier upper bound & Theorem~\ref{thm:main}\\
+\midrule
+2 & \(1/13\) & \(9/80\) & \(\le 1/10\)\\
+3 & \(1/10\) & \(1/7\) & \(\le 1/8\)\\
+4 & \(4/31\) & \(1/6\) & \(=5/36\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(r=4\), the improvement in Table~\ref{tab:bounds} amounts to two
+towers per 72 vertices. Counting the total signal supplied by one tower
+gives only \(4/31\) as a lower bound. The difficulty is to account for
+signal received in excess of the demand. We address this by assigning a
+score to the pattern of towers around each square. The score contains
+terms for pairs and triples of towers. Their contributions cancel in
+large sums up to a boundary error, as in a local discharging argument
+(cf.~\cite{Stolee}). This converts a finite inequality into a density
+bound for arbitrary tower sets.
+
+\subsection*{Methodology and use of AI}
+A human proposed the research exercise. AI tools selected the problem,
+searched the literature, found the constructions and devised the proof
+and its certificate. They also prepared the manuscript and figures,
+wrote and ran the verification programs, and developed the Lean proof.
+A separate AI calculation checked an earlier version of the argument.
+Sections~\ref{sec:reproduce} and~\ref{sec:lean} describe the finite
+checks and the formal proof.
+
+\section{The graph and periodic broadcasts}\label{sec:periodic}
+
+\subsection{Coordinates and density}
+Index the square faces of \(H\) by cells \(z=(x,y)\in\Z^2\), with \(y\)
+increasing upward. The four vertices, or \emph{ports}, of each square are
+labeled by \(\D=\{\mathsf N,\mathsf E,\mathsf S,\mathsf W\}\) in clockwise
+order, starting at the top. These correspond to \(0,1,2,3\) in
+\cite[Notation~4.1]{CH}. In addition to the edges of each four-cycle,
+join \((z,d)\) to \((z+e_d,\bar d)\), where \(e_d\) is the unit vector
+in direction \(d\) and \(\bar d\) denotes its opposite.
+
+Let \(Q_n=\{-n,\ldots,n-1\}^2\). The lower density of a set \(T\) is
+\begin{equation}\label{eq:density}
+ \underline{\rho}(T)=\liminf_{n\to\infty}
+ \frac{|T\cap(Q_n\times\D)|}{4|Q_n|}.
+\end{equation}
+If the limit exists, we denote it by \(\rho(T)\). To compare with
+\cite{CH}, take the centered \(2n\)-by-\(2n\) patch of octagons.
+Its corners in the cell grid lie in \(\{-n,\ldots,n\}^2\), and every
+interior corner contributes all four ports. The vertex set of that
+patch and \(Q_n\times\D\) therefore differ by \(O(n)\) boundary vertices.
+Both denominators are \(16n^2+O(n)\). The two conventions give the same
+lower density and agree on the existence and value of the limit.
+
+\subsection{The constructions}
+The rows in Table~\ref{tab:patterns} specify \(h\) words of width \(m\),
+separated by slashes. Each letter selects the indicated port, and a dot
+selects none. To read the cell at \((x,y)\), write \(-y=qh+j\) with
+\(0\le j<h\) and take the entry in row \(j\) and column
+\((x+q\ell)\bmod m\), counting from zero. The period lattice generated
+by \((m,0)\) and \((-\ell,-h)\) has index \(mh\) in \(\Z^2\).
+Consequently \(k\) letters in a block give density \(k/(4mh)\).
+
+\begin{table}[htbp]
+\caption{Periodic patterns. In A and B the column is \(x+y\bmod m\).
+Pattern C repeats with no shift.}\label{tab:patterns}
+\centering
+\begin{tabular}{@{}lrrrlr@{}}
+\toprule
+Set & \(r\) & \(m\) & \(\ell\) & Rows & Density\\
+\midrule
+\Pattern{A}{2}{5}{-1}{N..S.}{1}{10}
+\Pattern{B}{3}{4}{-1}{N.E.}{1}{8}
+\Pattern{C}{4}{6}{0}{N..S../.WN.NE/.SE.WS}{5}{36}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=1.28cm]
+\foreach \x in {0,...,5}{
+  \foreach \y in {0,-1,-2}{
+    \draw[black!70,line width=.65pt] (\x,\y+.32)--(\x+.32,\y)--(\x,\y-.32)--(\x-.32,\y)--cycle;
+    \ifnum\x<5 \draw[black!70,line width=.65pt] (\x+.32,\y)--(\x+.68,\y);\fi
+    \ifnum\y>-2 \draw[black!70,line width=.65pt] (\x,\y-.32)--(\x,\y-.68);\fi
+    \foreach \ang in {0,90,180,270}
+      \fill[black] (\x,\y) ++(\ang:.32) circle[radius=1.1pt];
+  }
+}
+\foreach \x/\y/\ang in {0/0/90,3/0/270,1/-1/180,2/-1/90,4/-1/90,5/-1/0,
+                         1/-2/270,2/-2/0,4/-2/180,5/-2/270}
+  \filldraw[draw=white,fill=black,line width=.5pt] (\x,\y) ++(\ang:.32) circle[radius=3.8pt];
+\end{tikzpicture}
+\caption{One period of C. The ten larger dots are towers.
+Edges continuing outside the period are omitted.}\label{fig:C}
+\end{figure}
+
+\begin{proposition}\label{prop:upper}
+Patterns A, B and C give \((4,r)\) broadcasts for \(r=2,3,4\),
+respectively, with the densities in Table~\ref{tab:patterns}.
+\end{proposition}
+
+\begin{proof}
+For each of the \(4mh\) vertices \(v\) of one period, put
+\(B_0(v)=\{v\}\) and recursively form
+\[
+ B_{i+1}(v)=B_i(v)\cup\bigcup_{u\in B_i(v)}N_H(u)
+ \qquad (0\le i\le2),
+\]
+where \(N_H(u)\) is the set of neighbors of \(u\). A tower at distance
+\(s\le3\) belongs to exactly \(4-s\) of the four balls. Hence
+\begin{equation}\label{eq:balls}
+ R_T(v)=\sum_{i=0}^3 |B_i(v)\cap T|.
+\end{equation}
+All balls are formed in the infinite graph. The period rule is used
+only to test membership in \(T\), so distinct towers with equal residues
+are counted separately. Evaluating~\eqref{eq:balls} gives
+Table~\ref{tab:reception}. The minimum receptions are \(2,3,4\).
+The respective counts of towers and vertices are \(2/20\), \(2/16\)
+and \(10/72\), as required.
+\end{proof}
+
+\begin{table}[htbp]
+\caption{Numbers of vertices in a period receiving each signal.
+There are no other reception values.}\label{tab:reception}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Reception}\\
+Set& 2& 3& 4& 5\\
+\midrule
+\Reception{A}{6}{6}{8}{0}
+\Reception{B}{0}{4}{10}{2}
+\Reception{C}{0}{0}{50}{22}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A comparison with signal counting}
+The shells of radii \(0,1,2,3\) have sizes \(1,3,5,8\).
+Clipping the contribution of each tower to any vertex at \(r\)
+preserves feasibility and gives total capacity
+\[
+ K_r=\min(4,r)+3\min(3,r)+5\min(2,r)+8
+\]
+per tower. Thus the bound \(r/K_r\) of~\cite[Theorem~7]{B} gives the
+earlier lower bounds in Table~\ref{tab:bounds}. In Figure~\ref{fig:C}
+the ten towers supply \(310\) units per period, whereas the demand
+is \(288\). The excess of \(22\) units agrees with the last entry
+of Table~\ref{tab:reception}.
+
+\section{From a local inequality to a density bound}\label{sec:lower}
+
+\subsection{The score at a square}
+For the rest of the proof \(t=r=4\). Let \(X\) be the indicator of
+\(T\) and let \(P=\{p_0,\ldots,p_{27}\}\) be the union of the radius-three
+balls about the ports of the origin. Table~\ref{tab:sites} enumerates
+these sites. For \(z\in\Z^2\), write \(z+p_i\) for translation of the cell
+coordinates of \(p_i\), keeping its port label fixed.
+
+\begin{table}[htbp]
+\caption{The sites \(p_i=(x,y,d)\) affecting reception at the origin.
+Indices \(0,\ldots,15\) form the core.}\label{tab:sites}
+\centering\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rlrlrlrl@{}}
+\toprule
+\(i\)&\(p_i\)&\(i\)&\(p_i\)&\(i\)&\(p_i\)&\(i\)&\(p_i\)\\
+\midrule
+\Site{0}{0}{0}{N} &
+\Site{1}{0}{0}{E} &
+\Site{2}{0}{0}{S} &
+\Site{3}{0}{0}{W} \\
+\Site{4}{-1}{0}{E} &
+\Site{5}{0}{-1}{N} &
+\Site{6}{0}{1}{S} &
+\Site{7}{1}{0}{W} \\
+\Site{8}{-1}{0}{N} &
+\Site{9}{-1}{0}{S} &
+\Site{10}{0}{-1}{E} &
+\Site{11}{0}{-1}{W} \\
+\Site{12}{0}{1}{E} &
+\Site{13}{0}{1}{W} &
+\Site{14}{1}{0}{N} &
+\Site{15}{1}{0}{S} \\
+\Site{16}{-1}{-1}{N} &
+\Site{17}{-1}{-1}{E} &
+\Site{18}{-1}{0}{W} &
+\Site{19}{-1}{1}{E} \\
+\Site{20}{-1}{1}{S} &
+\Site{21}{0}{-1}{S} &
+\Site{22}{0}{1}{N} &
+\Site{23}{1}{-1}{N} \\
+\Site{24}{1}{-1}{W} &
+\Site{25}{1}{0}{E} &
+\Site{26}{1}{1}{S} &
+\Site{27}{1}{1}{W} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The eight symmetries of the square act on cells and port labels
+simultaneously. The generators \((x,y)\mapsto(y,-x)\) and
+\((x,y)\mapsto(-x,y)\) respectively rotate the labels clockwise and
+exchange east with west. They preserve \(P\). For a set \(S\) of indices,
+let \(\mathcal O(S)\) be the set of distinct images of \(S\) under this
+action of \(D_4\).
+
+For each pair \((S,c_S)\) in Table~\ref{tab:weights}, assign coefficient
+\(c_S\) to every member of \(\mathcal O(S)\). Define
+\begin{equation}\label{eq:score}
+ F_z(X)=\sum_{S} c_S\sum_{U\in\mathcal O(S)}
+                   \prod_{i\in U}X(z+p_i).
+\end{equation}
+Each distinct image occurs once, even if several symmetries produce it.
+For example, the orbit of \(\{0\}\) has four members. Its contribution
+is \(26\) times the number of towers in the central cell.
+
+\begin{table}[htbp]
+\caption{The coefficient of each distinct image of \(S\) in
+\eqref{eq:score}. Unlisted orbits have coefficient zero.}\label{tab:weights}
+\centering\small
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrlrlr@{}}
+\toprule
+\(S\)&\(c_S\)&\(S\)&\(c_S\)&\(S\)&\(c_S\)\\
+\midrule
+\Weight{0}{26} &
+\Weight{4}{18} &
+\Weight{8}{13} \\
+\Weight{18}{2} &
+\Weight{0,1}{-5} &
+\Weight{0,4}{-4} \\
+\Weight{0,8}{-2} &
+\Weight{0,9}{-3} &
+\Weight{0,10}{1} \\
+\Weight{0,12}{-3} &
+\Weight{0,17}{3} &
+\Weight{0,18}{-2} \\
+\Weight{0,19}{1} &
+\Weight{0,20}{1} &
+\Weight{4,7}{4} \\
+\Weight{4,10}{-1} &
+\Weight{4,11}{-1} &
+\Weight{4,14}{-2} \\
+\Weight{4,16}{1} &
+\Weight{4,17}{2} &
+\Weight{4,21}{-1} \\
+\Weight{4,23}{1} &
+\Weight{8,10}{-2} &
+\Weight{8,11}{-2} \\
+\Weight{8,13}{-2} &
+\Weight{8,17}{1} &
+\Weight{8,19}{2} \\
+\Weight{8,22}{1} &
+\Weight{8,27}{-1} &
+\Weight{16,17}{5} \\
+\Weight{16,18}{4} &
+\Weight{16,19}{2} &
+\Weight{16,20}{-2} \\
+\Weight{16,21}{3} &
+\Weight{18,21}{2} &
+\Weight{0,9,10}{-4} \\
+\Weight{0,17,18}{4} &
+\Weight{0,20,26}{4} &
+\Weight{4,11,13}{-4} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{lemma}[Local inequality]\label{lem:local}
+If \(R_T((z,d))\ge4\) for all \(d\in\D\), then \(F_z(X)\ge40\).
+\end{lemma}
+
+We defer the finite verification of Lemma~\ref{lem:local} to
+Section~\ref{sec:finite}. The next lemma gives the reason for the
+choice of coefficients.
+
+\begin{lemma}[Translation cancellation]\label{lem:cancel}
+For every set \(T\) of towers and every \(n\ge1\),
+\begin{equation}\label{eq:boundary}
+ \left|\sum_{z\in Q_n}F_z(X)-72\,|T\cap(Q_n\times\D)|\right|
+ \le 6592n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand the orbits in Table~\ref{tab:weights}. For each monomial sort
+the sites \((x,y,d)\) lexicographically, and let \(b\) be the cell
+coordinate of the first site. Subtract \(b\) from every cell coordinate,
+preserving all labels. Two lists obtained in this way coincide if
+and only if the original sets are translates. No rotation or reflection
+is used in comparing the lists.
+
+For each resulting list add the coefficients of all its occurrences.
+The 39 orbits give 262 monomials and 90 lists. All 86 lists of degree
+at least two have coefficient sum zero. For each singleton list the sum is
+\[
+ 26+18+2\cdot13+2=72.
+\]
+For instance, the north and east ports of a single cell occur together
+as the pair \(\{0,1\}\) with coefficient \(-5\) and the pair
+\(\{16,17\}\) with coefficient \(5\). The latter lies in cell
+\((-1,-1)\), so the two contributions cancel after translation.
+The function \texttt{certificate} in \texttt{check\_paper.py} computes
+all the coefficient sums by the preceding rule.
+
+To account for the boundary, let \(M\) be the monomial associated with
+a translated list. Its original occurrence has sum
+\(\sum_{z\in Q_n+b}M(z)\). Since \(0\le M(z)\le1\) and
+\(b\in\{-1,0,1\}^2\), replacing \(Q_n+b\) by \(Q_n\) changes the sum
+by at most
+\[
+ |(Q_n+b)\mathbin{\triangle}Q_n|
+ \le 2\big((2n)^2-(2n-1)^2\big)\le 8n .
+\]
+The sum of absolute coefficients of the expanded terms is \(824\).
+After the replacement only singleton terms survive. The total error
+is bounded by \(8n\cdot824\), which proves~\eqref{eq:boundary}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The upper bounds follow from Proposition~\ref{prop:upper}. For any
+\((4,4)\) broadcast, Lemmas~\ref{lem:local} and~\ref{lem:cancel} give
+\[
+ 40|Q_n|\le \sum_{z\in Q_n}F_z(X)
+ \le 72\,|T\cap(Q_n\times\D)|+6592n .
+\]
+Dividing by \(288|Q_n|\) and taking lower limits in~\eqref{eq:density}
+yields \(\underline{\rho}(T)\ge 40/288=5/36\).
+Pattern C attains this density.
+\end{proof}
+
+\section{Verification of the local inequality}\label{sec:finite}
+
+\subsection{Feasible completions}
+By translation take \(z=0\). Fix the set \(A\subseteq\{0,\ldots,15\}\)
+of occupied core sites. Applying the ball recurrence in
+Section~\ref{sec:periodic} to Table~\ref{tab:sites} shows that each of
+the other twelve sites contributes one unit to precisely one central
+port. The four groups are
+\begin{equation}\label{eq:groups}
+\begin{aligned}
+ G_{\mathsf N}&=\{19,22,27\}, & G_{\mathsf E}&=\{23,25,26\},\\
+ G_{\mathsf S}&=\{17,21,24\}, & G_{\mathsf W}&=\{16,18,20\}.
+\end{aligned}
+\end{equation}
+Writing \(T_A=\{p_i:i\in A\}\), put
+\[
+ b_d=\max\{0,4-R_{T_A}((0,d))\},\qquad
+ \mathcal U_d(A)=\{U\subseteq G_d: |U|\ge b_d\}.
+\]
+A completion meets the four demands if and only if its occupied outer
+sites are the union of choices \(U_d\in\mathcal U_d(A)\) for \(d\in\D\).
+
+A deficit is greater than three precisely when the corresponding
+port receives nothing from the core. In the order north, east, south,
+west, the sets of core sites invisible to each port are
+\[
+ \{10,11\},\quad\{8,9\},\quad\{12,13\},\quad\{14,15\}.
+\]
+Thus a core is infeasible if and only if it is a subset of one of these
+pairs. This accounts for \(1+4\cdot3=13\) cores.
+
+\subsection{A bound from the four groups}
+Let \(f(A)\) be the sum of the terms of~\eqref{eq:score} supported on
+the core. Let \(g_d(A,U_d)\) be the sum of the terms whose support
+meets \(G_d\) but no other outer group. Each term meeting two or more
+outer groups has nonnegative coefficient. Indeed, the only negative
+representative in Table~\ref{tab:weights} with at least two outer
+indices is \(\{16,20\}\), and both indices belong to \(G_{\mathsf W}\).
+The symmetries permute the four groups. For every feasible core and
+every feasible completion, we therefore have
+\begin{equation}\label{eq:screen}
+ F_0(X)\ \ge\ L(A):=f(A)+\sum_{d\in\D}
+       \min_{U\in\mathcal U_d(A)}g_d(A,U).
+\end{equation}
+Each minimum in~\eqref{eq:screen} requires at most eight evaluations.
+
+\begin{proof}[Proof of Lemma~\ref{lem:local}]
+Encode \(A\) by the integer \(a=\sum_{i\in A}2^i\). Loop through the
+integers \(0\le a<2^{16}\), discarding the 13 infeasible cores.
+For each remaining core compute~\eqref{eq:screen} by adding the
+coefficient of a term exactly when every site in its support is occupied.
+The counts are
+\[
+\begin{array}{c|rrr}
+ & L(A)>40 & L(A)=40 & L(A)<40\\
+\hline
+ \text{Number of cores} & 65\,345 & 70 & 108
+\end{array}
+\]
+Only the last group requires a further check. Since the group action
+preserves feasibility, \(L\) and \(F_0\), it suffices to inspect the least
+integer mask in each of its \(D_4\)-orbits.
+
+For each representative, enumerate the Cartesian product of the four
+lists \(\mathcal U_d(A)\). Evaluate the full polynomial~\eqref{eq:score}
+on \(A\cup\bigcup_d U_d\), including all terms previously discarded.
+Record the minimum \(M\) and the number \(e\) of completions with score
+40. Table~\ref{tab:exceptions} gives the results. All operations are
+on integers, and Section~\ref{sec:reproduce} gives the verification
+programs.
+
+\begin{table}[htbp]
+\caption{All core orbits with \(L<40\). The count \(e\) is for one
+representative. Masks are hexadecimal, so \texttt{0104} represents
+\(A=\{2,8\}\).}\label{tab:exceptions}
+\centering\small
+\begin{tabular*}{.80\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\(a\) (hex)& Orbit size & \(L\)& \(M\)& \(e\)\\
+\midrule
+\Case{0001}{4}{28}{40}{7}
+\Case{0010}{4}{28}{60}{0}
+\Case{0030}{4}{38}{40}{3}
+\Case{0101}{8}{37}{40}{1}
+\Case{0104}{8}{36}{40}{1}
+\Case{0108}{8}{39}{40}{2}
+\Case{0120}{8}{31}{40}{1}
+\Case{0140}{8}{31}{40}{1}
+\Case{0180}{8}{31}{40}{6}
+\Case{1400}{4}{22}{58}{0}
+\Case{1500}{8}{33}{42}{0}
+\Case{1800}{4}{22}{58}{0}
+\Case{1900}{8}{33}{42}{0}
+\Case{1a00}{8}{33}{42}{0}
+\Case{1c00}{8}{36}{46}{0}
+\Case{2900}{8}{33}{42}{0}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For example, \texttt{0001} leaves deficits \(0,1,2,1\) and admits
+\(8\cdot7\cdot4\cdot7=1568\) completions. Occupying exactly the sites
+\(\{0,17,20,23,24\}\) gives score \(40\). The orbit sizes in the table
+sum to \(108\), and every displayed minimum is at least \(40\).
+Equation~\eqref{eq:screen} covers all other feasible cores.
+\end{proof}
+
+\section{Computational checks}\label{sec:reproduce}
+
+\subsection{Discovery}
+The constructions were obtained by binary optimization on small periodic
+domains. The coefficient search was a separate linear optimization over
+monomials of degrees one through three. Constraints imposed zero sums
+on the translation classes of higher degree and a lower bound on the
+scores of sampled feasible configurations. Adding violating configurations
+iteratively led to the integer certificate in Table~\ref{tab:weights}.
+Neither optimality of the numerical search nor any bound on the
+period of a minimizing set is needed in the proof.
+
+\subsection{Reproducibility}
+The accompanying files contain three checks. Run the commands below
+from the root directory. The first two require only the Python standard
+library. The third uses NumPy. The reference environment was Python
+3.10.11 with NumPy 1.26.4.
+\begin{verbatim}
+    python -B paper/check_paper.py
+    python -B verify.py
+    python -B audit.py
+\end{verbatim}
+The first program reads the data directly from the LaTeX source, including
+the tower marks in Figure~\ref{fig:C}. It reconstructs the neighborhoods
+and group actions and verifies the entries of
+Tables~\ref{tab:patterns}--\ref{tab:exceptions}. The second uses a separate
+copy of the input data and a branch search with bounds on reception
+and score. The third shares the second program's input tables and uses
+explicit distance shells and a subset sum transform to evaluate all
+\(2^{28}\) assignments without pruning.
+
+As a check on the counts, the number of feasible assignments is
+\[
+ \sum_{A\ {\rm feasible}}\ \prod_{d\in\D}
+       \left(\sum_{k=b_d}^3 \binom{3}{k}\right)
+ =267\,598\,488 .
+\]
+Including the 11 orbits with \(L=40\) in the final enumeration
+and weighting the counts by orbit size gives 344 assignments attaining
+the minimum score. Both counts agree with the exhaustive calculation.
+They concern local configurations only. The proof does not require
+that every such configuration extend to a broadcast on the plane.
+
+\section{Formal proof in Lean}\label{sec:lean}
+
+We formalized Theorem~\ref{thm:main} in Lean~4~\cite{Lean} with
+Mathlib~\cite{Mathlib}. The accompanying \texttt{formal/} directory
+contains the proof.
+
+\subsection{Statements and windows}
+The declaration \texttt{Tiling.main\_theorem}
+uses \(Q_n\times\D\) for the three bounds and the lower density
+assertion. A second declaration, \texttt{Tiling.original\_theorem},
+quantifies over arbitrary sets of
+vertices, uses graph distance in~\eqref{eq:reception} and counts
+vertices in the centered patch \(P_n\) of octagons
+from~\cite[Definition~4.2]{CH}. It also states that \(5/36\) is a
+least element of the set of attainable densities at demand four.
+For every tower set \(T\) and \(n\ge1\), \texttt{Tiling.patch\_close}
+gives the estimate
+\[
+ \left|\frac{|T\cap P_n|}{16n^2+8n}
+ -\frac{|T\cap(Q_n\times\D)|}{16n^2}\right|\le\frac{3}{n}.
+\]
+Thus both windows give the same lower density even if neither
+sequence converges.
+
+\subsection{A second proof of Lemma~\ref{lem:local}}
+The formal proof checks the local inequality directly. For each of
+the \(2^{12}\) choices outside the core, it stores the values for all
+\(2^{16}\) core assignments in the digits of a natural number in base
+\(2^{11}\). Each digit corresponds to one assignment. Replacing a
+negative term \(-aM\) by \(a(1-M)\) adds \(a\) to that digit.
+The sum of these increments is \(268\). For a reception \(R\) and
+local score \(F\), the two comparisons become
+\[
+  R\ge4\ \Longleftrightarrow\ R+1020\ge1024,\qquad
+  F\ge40\ \Longleftrightarrow\ (F+268)+716\ge1024.
+\]
+The proof bounds each digit below \(2048\), so addition never
+carries into another assignment. Bit~10, counting from zero, records
+each comparison. A bitwise test finds no digit in which all four
+receptions pass and the score fails. Lean checks the closed computations
+by kernel reduction. This argument bypasses the exception table
+in Section~\ref{sec:finite} and does not use the Python counts.
+
+The proof then establishes translation cancellation and the boundary
+estimate~\eqref{eq:boundary}. For every feasible \(T\),
+\texttt{Tiling.finite\_ratio} gives the slightly weaker but convenient
+bound \(5/36-6/n\) on the cell density at radius \(n\ge1\).
+Taking the lower limit and using pattern C proves optimality.
+
+\subsection{Reproduction}
+The development pins Lean~4.33.0 and the Mathlib revision in
+\texttt{lean-toolchain} and \texttt{lake-manifest.json}. Run the following
+in \texttt{formal/} after fetching the dependencies.
+\begin{verbatim}
+    lake build
+    lake env lean Audit.lean
+    lake env leanchecker -v Broadcast
+\end{verbatim}
+The audit checks all declarations in the 17 project modules and
+rejects any new axiom. The only axiom dependencies it found were
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The final command replays the modules in the Lean kernel against
+their imports.
+
+\subsection{Scope}
+The exact values in~\cite[Theorems~9--12]{B} concern the parameters
+\((2,2),(3,1),(3,2)\) and \((4,1)\). For strength four, the argument
+here determines the optimum at demand four. It does not classify all
+optimal sets. At demands two and three, the gaps in Table~\ref{tab:bounds}
+remain in our analysis.
+
+\begin{thebibliography}{8}
+\raggedright
+
+\bibitem{B}
+T.~Bakhodirkhodzhaev,
+\emph{Exact densities and domination numbers on grid graphs},
+preprint and companion supplement, version 3.0.3, Zenodo,
+16 December 2026.
+\href{https://doi.org/10.5281/zenodo.25299598}{doi:10.5281/zenodo.25299598}.
+
+\bibitem{BJMI}
+D.~Blessing, K.~Johnson, C.~Mauretour and E.~Insko,
+\emph{On \((t,r)\) broadcast domination numbers of grids},
+Discrete Appl. Math. \textbf{187} (2015), 19--40.
+\href{https://doi.org/10.1016/j.dam.2015.02.005}{doi:10.1016/j.dam.2015.02.005}.
+
+\bibitem{CH}
+J.~Cervantes and P.~E.~Harris,
+\emph{\((t,r)\) broadcast domination numbers and densities of the
+truncated square tiling graph}, Res. Math. Sci. \textbf{13} (2026),
+no.~2, Paper No.~36, 32~pp.
+\href{https://doi.org/10.1007/s40687-026-00623-0}{doi:10.1007/s40687-026-00623-0}.
+
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+Automated Deduction---CADE 28, Lecture Notes in Comput. Sci.
+\textbf{12699}, Springer, 2021, 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{DHRcomp}
+B.~F.~Drews, P.~E.~Harris and T.~W.~Randolph,
+\emph{Computing upper bounds for optimal density of \((t,r)\)
+broadcasts on the infinite grid}, preprint (2017).
+\href{https://arxiv.org/abs/1712.00150v1}{arXiv:1712.00150v1}.
+
+\bibitem{DHR}
+B.~F.~Drews, P.~E.~Harris and T.~W.~Randolph,
+\emph{Optimal \((t,r)\) broadcasts on the infinite grid},
+Discrete Appl. Math. \textbf{255} (2019), 183--197.
+\href{https://doi.org/10.1016/j.dam.2018.08.009}{doi:10.1016/j.dam.2018.08.009}.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs, ACM, 2020, 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{Stolee}
+D.~Stolee,
+\emph{Automated discharging arguments for density problems in grids},
+preprint (2014).
+\href{https://arxiv.org/abs/1409.5922v1}{arXiv:1409.5922v1}.
+
+\end{thebibliography}
+\end{document}
