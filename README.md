@@ -1,10 +1,10 @@
 # Broadcast domination on the truncated square tiling
 
-[**The (4,4) broadcast density of the truncated square tiling**](https://quietlemmaresearch.github.io/papers/broadcast-density/) by Anonymous, 30 December 2026. This preprint studies broadcast domination on an infinite graph and includes a formal proof in Lean 4.
+[**The (4,4) broadcast density of the truncated square tiling**](https://fivefoldlantern.github.io/papers/broadcast-density/) by Anonymous, 30 December 2026. This preprint studies broadcast domination on an infinite graph and includes a formal proof in Lean 4.
 
 **Ten towers per 72 vertices are enough, and the density cannot be lowered.** Each tower sends four units of signal to itself, three to a neighbor, two at distance two and one at distance three. If every vertex must receive at least four units, the minimum density is **5/36**. The lower bound also holds for nonperiodic arrangements whose densities do not converge, using the lower limit.
 
-[Read the PDF](paper/broadcast.pdf) · [Explore the pattern](https://quietlemmaresearch.github.io/papers/broadcast-density/#pattern) · [View the Lean theorem](formal/Broadcast.lean) · [Reproduce the proof](formal/README.md) · [LaTeX](paper/broadcast.tex) · [BibTeX](citation.bib)
+[Read the PDF](paper/broadcast.pdf) · [Explore the pattern](https://fivefoldlantern.github.io/papers/broadcast-density/#pattern) · [View the Lean theorem](formal/Broadcast.lean) · [Reproduce the proof](formal/README.md) · [LaTeX](paper/broadcast.tex) · [BibTeX](citation.bib)
 
 ![One period of the optimal pattern. The ten teal towers provide at least four units to every vertex.](paper/pattern-c.svg)
 
@@ -85,12 +85,12 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper/broadcas
 
 ## Citation
 
-Anonymous (2026). *The (4,4) broadcast density of the truncated square tiling*. [Preprint with a Lean 4 proof](https://quietlemmaresearch.github.io/papers/broadcast-density/).
+Anonymous (2026). *The (4,4) broadcast density of the truncated square tiling*. [Preprint with a Lean 4 proof](https://fivefoldlantern.github.io/papers/broadcast-density/).
 
-Use [BibTeX](citation.bib) for the paper or [CITATION.cff](CITATION.cff) for citation metadata. When reporting a computational result, include the commit you ran. [QuietLemma Research](https://quietlemmaresearch.github.io/) publishes the files under a project name. The paper is signed Anonymous.
+Use [BibTeX](citation.bib) for the paper or [CITATION.cff](CITATION.cff) for citation metadata. When reporting a computational result, include the commit you ran. [Fivefold Lantern](https://fivefoldlantern.github.io/) publishes the files under a project name. The paper is signed Anonymous.
 
 ## Review welcome
 
 Useful checks include the correspondence between the graph and [the original paper](https://doi.org/10.1007/s40687-026-00623-0), the two proofs of Lemma 3.1, and the transfer of the boundary estimate to lower density. References to earlier results on this same graph are welcome.
 
-Please [open an issue](https://github.com/QuietLemmaResearch/broadcast-density/issues) with the page, theorem or source file concerned.
+Please [open an issue](https://github.com/FivefoldLantern/broadcast-density/issues) with the page, theorem or source file concerned.

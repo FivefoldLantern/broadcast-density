@@ -5,8 +5,8 @@ type: software
 authors:
   - name: Anonymous
 date-released: "2026-12-30"
-repository-code: "https://github.com/QuietLemmaResearch/broadcast-density"
-url: "https://quietlemmaresearch.github.io/papers/broadcast-density/"
+repository-code: "https://github.com/FivefoldLantern/broadcast-density"
+url: "https://fivefoldlantern.github.io/papers/broadcast-density/"
 abstract: "A formal proof of the sharp density 5/36 for (4,4) broadcast domination on the truncated square tiling. The upper bounds for demands two and three are 1/10 and 1/8."
 keywords:
   - broadcast domination
@@ -20,5 +20,5 @@ preferred-citation:
   authors:
     - name: Anonymous
   year: 2026
-  url: "https://quietlemmaresearch.github.io/papers/broadcast-density/"
+  url: "https://fivefoldlantern.github.io/papers/broadcast-density/"
   notes: "Preprint with a Lean 4 proof. AI-generated manuscript, awaiting human review."
