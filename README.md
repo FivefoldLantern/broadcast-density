@@ -42,9 +42,11 @@ cd formal
 lake build
 lake env lean Audit.lean
 lake env leanchecker -v Broadcast
+lake env leanchecker -v Census
+lake env leanchecker -v CensusTables
 ```
 
-The [audit](formal/Audit.lean) checked all 17 project modules. Only `propext`, `Classical.choice` and `Quot.sound` occurred as axiom dependencies. The last command replays the project declarations with the Lean kernel against the imported libraries. Section 6 explains how the formal proof checks the local inequality without the Python programs or the exception table.
+The [audit](formal/Audit.lean) checked all 19 project modules. Only `propext`, `Classical.choice` and `Quot.sound` occurred as axiom dependencies. The last three commands replay the project declarations with the Lean kernel against the imported libraries. Section 6 explains how the formal proof checks the local inequality without the Python programs or the exception table.
 
 ## Reproduce the calculations
 
@@ -73,7 +75,7 @@ Assignments=268,435,456  feasible=267,598,488  minimum=40  attaining=344
 PASS
 ```
 
-The 344 minimizers are local assignments. Their number does not count optimal tilings of the entire plane. These programs verify the finite calculations. The formal proof establishes the inequality without computing the number of minimizers.
+The [Lean census](formal/Census.lean) also recovers the two counts, the exceptional orbits and their minima. [Table checks](formal/CensusTables.lean) recover the figure coordinates and numerical comparisons. The 344 minimizers are local assignments. Their number does not count optimal tilings of the entire plane. These programs verify the finite calculations. The formal proof establishes the inequality without computing the number of minimizers.
 
 ### Rebuild the paper
 

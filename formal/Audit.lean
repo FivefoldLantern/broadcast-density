@@ -1,4 +1,5 @@
 import Broadcast
+import CensusTables
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -35,7 +36,7 @@ run_cmd do
   let mut seen : NameSet := {}
   for i in [:env.header.moduleNames.size] do
     let mod := env.header.moduleNames[i]!
-    unless (`Broadcast).isPrefixOf mod do continue
+    unless (`Broadcast).isPrefixOf mod || mod == `Census || mod == `CensusTables do continue
     modules := modules + 1
     let data := env.header.moduleData[i]!
     for c in data.constants do
@@ -47,5 +48,5 @@ run_cmd do
           throwError "unexpected dependency {ax} in {c.name}"
         seen := seen.insert ax
     logInfo m!"checked {mod} ({data.constants.size} declarations)"
-  if modules == 0 || thms == 0 then throwError "empty audit"
+  if modules != 19 || thms == 0 then throwError "empty audit"
   logInfo m!"PASS {modules} modules, {decls} declarations, {thms} theorems. Axioms {seen.toList}"

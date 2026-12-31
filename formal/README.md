@@ -13,11 +13,13 @@ lake exe cache get Mathlib.Topology.Instances.Real.Lemmas Mathlib.Topology.Algeb
 lake build
 lake env lean Audit.lean
 lake env leanchecker -v Broadcast
+lake env leanchecker -v Census
+lake env leanchecker -v CensusTables
 ```
 
 The cache command is optional. A first build and the subsequent kernel replay can each take several minutes. Set `LEAN_NUM_THREADS=1` for a serial build on a machine with limited memory. The proof needs no Python execution, solver, external proof oracle or downloaded computation results.
 
-[Audit.lean](Audit.lean) prints the three final statements and selected axiom dependencies. It checks every declaration of every imported project module, rejects new project axioms and fails if a dependency falls outside `propext`, `Classical.choice` and `Quot.sound`. The last command replays the compiled project declarations with Lean's kernel against their imports.
+[Audit.lean](Audit.lean) prints the three final statements and selected axiom dependencies. It checks every declaration of every imported project module, rejects new project axioms and fails if a dependency falls outside `propext`, `Classical.choice` and `Quot.sound`. The last three commands replay the compiled project declarations with Lean's kernel against their imports.
 
 ## How the proof fits together
 
@@ -35,6 +37,14 @@ The cache command is optional. A first build and the subsequent kernel replay ca
 A term stores a magnitude, a sign flag and a list of site indices. For each of the 4,096 assignments of the outer sites, the computation packs all 65,536 assignments of the core into the digits of a natural number in base 2,048. Each digit occupies 11 bits. The proof identifies every input bit, controls all carries and recovers the comparison in each digit from bit 10.
 
 Complementing the indicator for every negative term adds 268 to the score. The test adds another 716, so that crossing 1,024 is equivalent to reaching 40 in the original score. For each signal the corresponding offset is 1,020. A bitwise intersection detects any feasible assignment below 40. The kernel proves that the intersection is empty. The generated proof tree uses `decide +kernel` for the closed equations and joins them with `combine`. This gives a direct exhaustive proof of the local lemma, independent of the manuscript's grouping of exceptional cases.
+
+### Counting the assignments in Sections 4 and 5
+
+[Census](Census.lean) recomputes the counts independently of the 11-bit local inequality proof. Its 24-bit digits hold 1,024 core masks at a time. The four factors for each core count subsets of the corresponding group of three outer sites. The maximum block count is 4,194,304, so reducing modulo 16,777,215 adds the digits without ambiguity. The 64 checks give 267,598,488 feasible assignments.
+
+For each block the masked lower bounds at or below 40 must agree exactly with the proposed orbit data. The 178 distinct cores in those orbits include every image of each representative. The computation tests all 4,096 completions for each of them, including the 70 cores with lower bound exactly 40. It recovers Table 6 and a total of 344 local minimizers. The declarations `core_checks`, `class_checks`, `distinct_cores`, `totals` and `sample` are in the namespace `Tiling.Census`.
+
+[CensusTables](CensusTables.lean) checks the group actions, outer neighborhoods, shell sizes, numerical comparisons, periodic rows and the ten marks of Figure 1 against the graph and pattern definitions. The comparisons specialize the cited bounds. The finite counts are kernel evaluations of the specified counting algorithm. Their interpretation uses the grouping and digit arguments above. The independent formal proof of the infinite theorem does not depend on these extra computations.
 
 ### Scope
 
